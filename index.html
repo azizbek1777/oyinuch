@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESPORTS ARENA — Global Competitive Gaming Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">ESPORTS <span class="accent">ARENA</span></span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#tournaments" class="nav-link active" data-section="tournaments">Tournaments</a>
+        <a href="#matches" class="nav-link" data-section="matches">Matches</a>
+        <a href="#brackets" class="nav-link" data-section="brackets">Brackets</a>
+        <a href="#rankings" class="nav-link" data-section="rankings">Rankings</a>
+        <a href="#teams" class="nav-link" data-section="teams">Teams & Players</a>
+        <a href="#news" class="nav-link" data-section="news">News</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="resetDemoBtn" title="Reset LocalStorage Demo Data">Reset Data</button>
+        <button class="btn btn-primary btn-sm" id="openRegisterGlobalBtn">+ Register Team</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="live-pill">
+          <span class="pulse-dot"></span>
+          <span>SIMULATED LIVE BROADCAST • SEASON 2026</span>
+        </div>
+        <h1>DOMINATE THE <span class="gradient-text">DIGITAL ARENA</span></h1>
+        <p class="hero-subtitle">
+          Compete in premier global circuits across CS2, Valorant, Dota 2, PUBG, and FIFA. Track real-time simulated brackets, verified rosters, and global power rankings.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="heroRegisterBtn">Register Your Squad</button>
+          <a href="#tournaments" class="btn btn-secondary">Explore Tournaments</a>
+        </div>
+
+        <!-- Animated Statistics -->
+        <div class="stats-bar" id="statsBar">
+          <div class="stat-item">
+            <span class="stat-value" data-target="1450000" data-prefix="$" data-suffix="+">$0</span>
+            <span class="stat-label">2026 Prize Pool</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-target="328" data-suffix="">0</span>
+            <span class="stat-label">Pro Teams</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-target="48" data-suffix="">0</span>
+            <span class="stat-label">Active Circuits</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-target="94200" data-suffix="+">0</span>
+            <span class="stat-label">Peak Concurrent Viewers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Simulated Live Match Card -->
+      <div class="hero-featured">
+        <div class="featured-card">
+          <div class="featured-header">
+            <span class="sim-badge">SIMULATED LIVE MATCH</span>
+            <span class="game-tag">CS2 • MAJOR SEMIFINAL</span>
+          </div>
+          <div class="featured-matchup" id="heroMatchup">
+            <!-- Populated dynamically via JS -->
+          </div>
+          <div class="featured-footer">
+            <span id="heroMatchMap">Map 3: Mirage • Round 22</span>
+            <button class="btn btn-sm btn-outline" id="simulateTickBtn">Simulate Next Round ↻</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Game Filter & Search Toolbar -->
+  <section class="filter-bar-section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="game-pills" id="gameFilterPills">
+          <button class="pill active" data-game="ALL">All Games</button>
+          <button class="pill" data-game="CS2">CS2</button>
+          <button class="pill" data-game="Valorant">Valorant</button>
+          <button class="pill" data-game="Dota 2">Dota 2</button>
+          <button class="pill" data-game="PUBG">PUBG</button>
+          <button class="pill" data-game="FIFA">FIFA</button>
+        </div>
+
+        <div class="search-controls">
+          <input type="text" id="globalSearchInput" class="search-input" placeholder="Search tournaments, teams, players..." />
+          <select id="statusFilterSelect" class="select-input">
+            <option value="ALL">All Statuses</option>
+            <option value="Live">Simulated Live</option>
+            <option value="Open">Registration Open</option>
+            <option value="Upcoming">Upcoming</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Tournaments Section -->
+    <section id="tournaments" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">FEATURED TOURNAMENTS</h2>
+          <p class="section-desc">Register your roster or inspect active competitive circuits</p>
+        </div>
+        <span class="count-badge" id="tournamentCountBadge">0 Tournaments</span>
+      </div>
+      <div class="grid-3" id="tournamentsGrid"></div>
+    </section>
+
+    <!-- Match Schedules & Simulated Live Scores -->
+    <section id="matches" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">MATCH SCHEDULE & SIMULATED LIVE FEED</h2>
+          <p class="section-desc">All live match scores and round updates are simulated demo telemetry</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-sm btn-secondary" id="advanceAllLiveBtn">Advance Simulated Live Scores ⚡</button>
+        </div>
+      </div>
+      <div class="matches-list" id="matchesList"></div>
+    </section>
+
+    <!-- Interactive Tournament Brackets -->
+    <section id="brackets" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">INTERACTIVE PLAYOFF BRACKET</h2>
+          <p class="section-desc">Click any match winner in the bracket to simulate advancing teams</p>
+        </div>
+        <div class="section-actions">
+          <select id="bracketGameSelect" class="select-input">
+            <option value="CS2">CS2 — Stockholm Masters</option>
+            <option value="Valorant">Valorant — Tokyo Champions</option>
+            <option value="Dota 2">Dota 2 — Riyadh Invitational</option>
+            <option value="PUBG">PUBG — Seoul Global Cup</option>
+            <option value="FIFA">FIFA — London eWorld Series</option>
+          </select>
+          <button class="btn btn-sm btn-outline" id="resetBracketBtn">Reset Bracket</button>
+        </div>
+      </div>
+      <div class="bracket-wrapper" id="bracketContainer"></div>
+    </section>
+
+    <!-- Rankings & Interactive Leaderboard -->
+    <section id="rankings" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">GLOBAL RANKINGS & LEADERBOARD</h2>
+          <p class="section-desc">Sort by Circuit Points, Win Rate, or Prize Earnings</p>
+        </div>
+        <div class="tab-group" id="leaderboardTabs">
+          <button class="tab-btn active" data-tab="teams">Team Power Rankings</button>
+          <button class="tab-btn" data-tab="players">MVP Player Leaderboard</button>
+        </div>
+      </div>
+
+      <div class="table-container" id="leaderboardContainer"></div>
+    </section>
+
+    <!-- Teams & Players Directory -->
+    <section id="teams" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">FRANCHISE TEAMS & STAR ROSTERS</h2>
+          <p class="section-desc">Click any team or player card to inspect full competitive profiles</p>
+        </div>
+      </div>
+      <div class="grid-3" id="teamsGrid"></div>
+    </section>
+
+    <!-- Esports News Section -->
+    <section id="news" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">ARENA WIRE & BRIEFINGS</h2>
+          <p class="section-desc">Roster moves, patch meta analysis, and tournament coverage</p>
+        </div>
+      </div>
+      <div class="grid-3" id="newsGrid"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-icon">⚡</span>
+          <span class="brand-text">ESPORTS <span class="accent">ARENA</span></span>
+        </div>
+        <p class="footer-note">
+          Next-generation competitive esports ecosystem. All live scores, brackets, and match telemetry shown on this platform are simulated for demonstration purposes.
+        </p>
+      </div>
+      <div class="footer-links">
+        <h4>Disciplines</h4>
+        <a href="#tournaments" data-quick-game="CS2">Counter-Strike 2</a>
+        <a href="#tournaments" data-quick-game="Valorant">Valorant</a>
+        <a href="#tournaments" data-quick-game="Dota 2">Dota 2</a>
+        <a href="#tournaments" data-quick-game="PUBG">PUBG: Battlegrounds</a>
+        <a href="#tournaments" data-quick-game="FIFA">EA Sports FC / FIFA</a>
+      </div>
+      <div class="footer-links">
+        <h4>Platform</h4>
+        <a href="#brackets">Playoff Brackets</a>
+        <a href="#rankings">Global Leaderboard</a>
+        <a href="#teams">Verified Teams</a>
+        <a href="#news">Esports News</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ESPORTS ARENA. Demo Data & Simulated Live Results.</span>
+      <span>Saved locally via Browser LocalStorage</span>
+    </div>
+  </footer>
+
+  <!-- Tournament Registration Modal -->
+  <div class="modal-backdrop" id="registerModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>TOURNAMENT REGISTRATION</h3>
+        <button class="modal-close" data-close-modal="registerModal">&times;</button>
+      </div>
+      <form id="registrationForm" class="modal-body">
+        <div class="form-group">
+          <label for="regTournament">Select Tournament</label>
+          <select id="regTournament" class="select-input full-width" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regTeamName">Team Name</label>
+            <input type="text" id="regTeamName" class="search-input full-width" placeholder="e.g., Cyber Vanguard" required />
+          </div>
+          <div class="form-group">
+            <label for="regTeamTag">Clan Tag (2-5 chars)</label>
+            <input type="text" id="regTeamTag" class="search-input full-width" maxlength="5" placeholder="e.g., CVG" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regRegion">Region</label>
+            <select id="regRegion" class="select-input full-width">
+              <option value="EMEA">EMEA (Europe / CIS / MENA)</option>
+              <option value="Americas">Americas</option>
+              <option value="APAC">Asia-Pacific</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regCaptain">Team Captain IGN</label>
+            <input type="text" id="regCaptain" class="search-input full-width" placeholder="e.g., Kaelen" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regRoster">Starting Roster (Comma-separated IGNs)</label>
+          <input type="text" id="regRoster" class="search-input full-width" placeholder="Player1, Player2, Player3, Player4, Player5" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="registerModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile / Article Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">PROFILE DETAILS</h3>
+        <button class="modal-close" data-close-modal="detailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
